@@ -1,0 +1,256 @@
+/* ===== RESET ===== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* ===== BODY ===== */
+.pdf {
+    background: linear-gradient(135deg, #0f0f1a, #1a1a2e, #16213e);
+    font-family: Arial, sans-serif;
+    min-height: 100vh;
+    overflow: hidden;
+}
+
+/* ===== NAVBAR (أعلى طبقة) ===== */
+nav {
+    position: relative;
+    z-index: 1000;
+
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px 24px;
+    margin: 16px;
+    border-radius: 20px;
+
+    background: rgba(255,255,255,0.05);
+    backdrop-filter: blur(20px);
+}
+
+/* ===== ICONS ===== */
+#save {
+    display: flex;
+    gap: 10px;
+}
+
+#fetchars {
+    display: flex;
+    gap: 14px;
+    align-items: center;
+    justify-content: center;
+
+    position: relative;
+    z-index: 1100; /* أعلى من كل شيء */
+}
+
+.home, .fet {
+    width: 42px;
+    height: 42px;
+    padding: 7px;
+    border-radius: 14px;
+    cursor: pointer;
+    transition: 0.3s;
+
+    background: rgba(255,255,255,0.08);
+}
+
+.home:hover, .fet:hover {
+    transform: translateY(-5px) scale(1.1);
+    background: rgba(127, 90, 240, 0.3);
+}
+
+/* ===== MAIN ===== */
+main {
+    position: relative;
+    z-index: 1;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    height: calc(100vh - 110px);
+    margin: 0 16px 16px;
+    border-radius: 24px;
+
+    background: linear-gradient(145deg,#222254b8,#28285bad);
+}
+
+/* ===== TEXTAREA (أسفل طبقة) ===== */
+textarea {
+    position: relative;
+    z-index: 0;
+
+    width: 62%;
+    height: 82%;
+    border: none;
+    outline: none;
+    resize: none;
+
+    border-radius: 18px;
+    padding: 24px;
+    font-size: 16px;
+    color: #e0e0f5;
+
+    background: rgba(30,30,55,0.95);
+}
+
+/* ===== PANELS (تحت الأيقونات وفوق textarea) ===== */
+#colors, #fonts, #bg, #sticres {
+    position: absolute;
+    z-index: 900;
+
+    border-radius: 16px;
+    padding: 10px;
+    gap: 8px;
+
+    backdrop-filter: blur(18px);
+
+    background: linear-gradient(
+        145deg,
+        rgba(127, 90, 240, 0.25),
+        rgba(80, 50, 180, 0.18)
+    );
+
+    border: 1px solid rgba(127, 90, 240, 0.35);
+
+    box-shadow:
+        0 15px 40px rgba(0, 0, 0, 0.6),
+        0 5px 15px rgba(127, 90, 240, 0.25);
+
+    transform: translateY(-10px) scale(0.95);
+    opacity: 0;
+    visibility: hidden;
+
+    transition: 0.25s;
+}
+
+/* ===== SHOW ===== */
+#colors.open, #fonts.open, #bg.open, #sticres.open {
+    transform: translateY(0) scale(1);
+    opacity: 1;
+    visibility: visible;
+}
+
+/* ===== GRID ===== */
+#colors, #fonts, #bg {
+    width: 130px;
+    height: 130px;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+}
+
+#sticres {
+    width: 190px;
+    height: 190px;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+}
+
+/* ===== COLORS ===== */
+#red, #purple, #navy, #blue,
+#redBg, #purpleBg, #navyBg, #blueBg {
+    width: 70%;
+    height: 70%;
+    border-radius: 50%;
+    margin: auto;
+    cursor: pointer;
+}
+
+#red { background:red; }
+#purple { background:purple; }
+#navy { background:navy; }
+#blue { background:blue; }
+
+/* ===== FONT ===== */
+#normal,#italic,#oblique{
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    border-radius:10px;
+    cursor:pointer;
+    color:white;
+    background:rgba(255,255,255,0.1);
+}
+
+/* ===== STICKERS ===== */
+.img {
+    width: 100%;
+    height: 100%;
+    border-radius: 10px;
+    cursor: pointer;
+}
+/* ===== BACKGROUND COLORS ===== */
+#redBg {
+    background: rgba(255, 0, 0, 0.958);
+}
+
+#purpleBg {
+    background: rgba(128, 0, 128, 0.6);
+}
+
+#navyBg {
+    background: rgba(0, 0, 128, 0.5);
+}
+
+#blueBg {
+    background: rgba(0, 0, 255, 0.5);
+}
+
+/* ===== FORM LAYOUT ===== */
+form{
+    width:100%;
+    height:100%;
+
+    display:flex;
+    justify-content:center; /* توسيط textarea */
+    align-items:center;
+
+    position:relative;
+}
+
+/* ===== TEXTAREA CENTER ===== */
+textarea{
+    margin:auto;
+}
+
+/* ===== SUBMIT BUTTON LEFT ===== */
+form button{
+    position:absolute;
+    left:40px;   /* المسافة من اليسار */
+    top:50%;
+    transform:translateY(-50%);
+
+    background:none;
+    border:none;
+    cursor:pointer;
+}
+
+/* ===== FILE NAME INPUT ===== */
+#fileName{
+    position:absolute;
+    left:40px;
+    top:calc(50% - 80px); /* فوق الزر */
+
+    width:120px;
+    padding:5px;
+    border:none;
+    outline:none;
+    border-radius:6px;
+
+    background:rgba(255,255,255,0.1);
+    color:white;
+}
+
+/* ===== SUBMIT BUTTON ===== */
+form button{
+    position:absolute;
+    left:40px;
+    top:50%;
+    transform:translateY(-50%);
+
+    background:none;
+    border:none;
+    cursor:pointer;
+}
